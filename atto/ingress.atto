@@ -1,0 +1,33 @@
+// atto-ingress: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace ingress;
+
+// Positive: admission is rate-limited. A request is accepted only within
+// its rate budget; excess is shed, not queued without bound.
+pub fnc admits(int rate, int budget) -> bool {
+  return rate <= budget;
+}
+
+// Positive: shedding is explicit. Over-budget requests are refused with
+// a distinct signal — the caller learns it was shed.
+pub fnc sheds_explicitly(int over_budget) -> bool {
+  return over_budget == 1;
+}
+
+// Negative: a shed request is not silently dropped. Shedding records the
+// outcome; a drop with no record is a bug.
+pub fnc shed_is_recorded(int recorded) -> bool {
+  return recorded == 1;
+}
+
+// Positive: backpressure propagates. When downstream is full, ingress
+// slows admission — the pressure reaches the edge.
+pub fnc propagates_backpressure(int downstream_full) -> bool {
+  return downstream_full == 1;
+}
