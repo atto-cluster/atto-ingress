@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2021"
 publish = false
 
+[dependencies]
+atto-ensemble = { git = "https://github.com/atto-cluster/atto-ensemble.git", rev = "a03fb71ae49c95b47856bbd763b2c6fdad503a1f" }
+atto-edge = { git = "https://github.com/atto-cluster/atto-edge.git", rev = "a52a667b3a017aa3dcf2448904bf33487626e29f" }
+
 [dev-dependencies]
 atto-compiler-browser = { git = "https://github.com/atto-lang/atto-source.rs.git", rev = "a034f20bbf1821848e59a424dc2b8dbd0a371860" }
 wasmtime = "29"
