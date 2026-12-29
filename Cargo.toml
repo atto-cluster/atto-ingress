@@ -3,3 +3,7 @@ name = "atto-ingress"
 version = "0.1.0"
 edition = "2021"
 publish = false
+
+[dev-dependencies]
+atto-compiler-browser = { git = "https://github.com/atto-lang/atto-source.rs.git", rev = "a034f20bbf1821848e59a424dc2b8dbd0a371860" }
+wasmtime = "29"
